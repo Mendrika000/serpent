@@ -23,7 +23,7 @@ window.onload = function(){
         canvas.style.margin = "50px auto";
         canvas.style.display = "block";
         canvas.style.backgroundColor = "#ddd";
-        document.body.appendChild(canvas);
+        document.getElementById('game-container').appendChild(canvas);
         ctx = canvas.getContext('2d');
         snakee = new Snake([[6,4],[5,4],[4,4],[3,4],[2,4]],"right");
         applee = new Apple([10,10]);
@@ -245,5 +245,66 @@ window.onload = function(){
         }
         snakee.setDirection(newDirection);
     };
+    // Ajout du bouton de redémarrage pour les appareils tactiles
+    var restartButton = document.getElementById('restart-btn');
+    restartButton.onclick = function() {
+        restart();
+    };
+
+
+    // Ajout des contrôles tactiles
+    let touchstartX = 0;
+    let touchendX = 0;
+    let touchstartY = 0;
+    let touchendY = 0;
+
+    const canvas = document.querySelector('canvas');
+
+    canvas.addEventListener('touchstart', e => {
+        touchstartX = e.changedTouches[0].screenX;
+        touchstartY = e.changedTouches[0].screenY;
+    }, false);
+
+    canvas.addEventListener('touchend', e => {
+        touchendX = e.changedTouches[0].screenX;
+        touchendY = e.changedTouches[0].screenY;
+        handleSwipeGesture();
+    }, false);
+
+    function handleSwipeGesture() {
+        const dx = touchendX - touchstartX;
+        const dy = touchendY - touchstartY;
+
+        // Détermine si le mouvement est horizontal ou vertical
+        if (Math.abs(dx) > Math.abs(dy)) {
+            // Mouvement horizontal
+            if (dx > 0) {
+                snakee.setDirection('right');
+            } else {
+                snakee.setDirection('left');
+            }
+        } else {
+            // Mouvement vertical
+            if (dy > 0) {
+                snakee.setDirection('down');
+            } else {
+                snakee.setDirection('up');
+            }
+        }
+    }
+    // Gestion des événements tactiles pour les boutons
+    document.getElementById('up-btn').onclick = function() {
+        snakee.setDirection('up');
+    };
+    document.getElementById('down-btn').onclick = function() {
+        snakee.setDirection('down');
+    };
+    document.getElementById('left-btn').onclick = function() {
+        snakee.setDirection('left');
+    };
+    document.getElementById('right-btn').onclick = function() {
+        snakee.setDirection('right');
+    };
 }
+
 

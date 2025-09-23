@@ -3,7 +3,56 @@
     <head>
         <title>Jeu du Serpent</title>
         <script src="script.js"></script>
+        <style>
+            /* Styles pour le jeu */
+            #game-container {
+                text-align: center;
+            }
+            
+            /* Styles pour les contrôles */
+            .controls {
+                text-align: center;
+                margin-top: 20px;
+            }
+            .controls button {
+                font-size: 20px;
+                padding: 10px 20px;
+                margin: 5px;
+            }
+            .button-row {
+                display: flex;
+                justify-content: center;
+            }
+            
+            /* Styles pour le bouton de redémarrage */
+            .restart-button {
+                text-align: center;
+                margin-top: 20px;
+            }
+            .restart-button button {
+                font-size: 20px;
+                padding: 10px 30px;
+            }
+        </style>
     </head>
     <body>
+        <div id="game-container"></div>
+        
+        <div class="controls">
+            <div class="button-row">
+                <button id="up-btn">▲</button>
+            </div>
+            <div class="button-row">
+                <button id="left-btn">◄</button>
+                <button id="right-btn">►</button>
+            </div>
+            <div class="button-row">
+                <button id="down-btn">▼</button>
+            </div>
+        </div>
+
+        <div class="restart-button">
+            <button id="restart-btn">Redémarrer</button>
+        </div>
     </body>
 </html>
